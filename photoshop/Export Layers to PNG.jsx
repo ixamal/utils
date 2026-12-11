@@ -3,7 +3,7 @@
 /*
  * Export Layers to PNG
  *
- * Export every content layer of the frontmost document as a PNG-24
+ * Export every visible content layer of the frontmost document as a PNG-24
  * with transparency, into a folder next to that document:
  *
  *   <document folder>/<document name>_layers/<layer name>.png
@@ -79,7 +79,7 @@
         var layers = [];
         collectArtLayers(dup, layers, adjustmentKinds);
         if (layers.length === 0) {
-            alert("No exportable layers in this document.");
+            alert("No visible layers to export in this document.");
         } else {
             var items = allocateNames(layers);
             var exported = 0;
@@ -151,13 +151,28 @@
         return false;
     }
 
+    function isEffectivelyVisible(layer) {
+        var node = layer;
+        while (node && node.typename != "Document") {
+            try {
+                if (!node.visible) return false;
+            } catch (e) {
+                return false;
+            }
+            node = node.parent;
+        }
+        return true;
+    }
+
     function collectArtLayers(container, out, kinds) {
         var layers = container.layers;
         for (var i = 0; i < layers.length; i++) {
             var layer = layers[i];
             if (layer.typename == "LayerSet") {
-                collectArtLayers(layer, out, kinds);
-            } else if (layer.typename == "ArtLayer" && !isAdjustment(layer, kinds)) {
+                if (isEffectivelyVisible(layer)) {
+                    collectArtLayers(layer, out, kinds);
+                }
+            } else if (layer.typename == "ArtLayer" && !isAdjustment(layer, kinds) && isEffectivelyVisible(layer)) {
                 out.push(layer);
             }
         }

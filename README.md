@@ -10,7 +10,7 @@ Small tools that don't belong in a product repo. [ixamal](https://github.com/ixa
 
 Open a saved document so it is the frontmost one, then **File → Scripts → Browse…** and point at the script in this repo. No install and no Photoshop restart are required to try it; restart only after copying into `Presets/Scripts` (see below).
 
-**Tested** manually in Photoshop (Dec 2026): Browse → run on a saved document → `_layers` PNGs match layer names, transparency preserved, original PSD unchanged.
+**Tested** manually in Photoshop (Dec 2026): Browse on a saved document → visible layers only (hidden layers and layers in hidden groups skipped), `_layers` PNGs match names, transparency preserved, PSD unchanged.
 
 It writes one PNG per layer into a subfolder next to the document. The folder is the document name plus `_layers`. Each file is the layer name plus `.png`.
 
@@ -24,7 +24,7 @@ Poster_layers/
 - PNG-24, transparency kept
 - Full canvas, so the layers still line up
 - Layers inside groups are included. A group row is not its own file
-- Hidden layers are exported
+- Only layers visible on the open document (eye icon on, including parent groups)
 - Adjustment layers are skipped
 - A repeated layer name becomes `Name_2.png`
 - Running it again overwrites those PNGs

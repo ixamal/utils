@@ -8,7 +8,9 @@ Small tools that don't belong in a product repo. [ixamal](https://github.com/ixa
 
 [`photoshop/Export Layers to PNG.jsx`](photoshop/Export%20Layers%20to%20PNG.jsx)
 
-Open a saved document so it is the frontmost one, then **File → Scripts → Browse…** and run the script.
+Open a saved document so it is the frontmost one, then **File → Scripts → Browse…** and point at the script in this repo. No install and no Photoshop restart are required to try it; restart only after copying into `Presets/Scripts` (see below).
+
+**Tested** manually in Photoshop (Dec 2026): Browse → run on a saved document → `_layers` PNGs match layer names, transparency preserved, original PSD unchanged.
 
 It writes one PNG per layer into a subfolder next to the document. The folder is the document name plus `_layers`. Each file is the layer name plus `.png`.
 
@@ -28,4 +30,8 @@ Poster_layers/
 - Running it again overwrites those PNGs
 - The open file is left as it was. Export runs on a duplicate that is thrown away
 
-To put it on the Scripts menu, copy the file into Photoshop’s `Presets/Scripts` folder and restart Photoshop. The menu label is the filename.
+### Install on the Scripts menu (optional)
+
+Copy `Export Layers to PNG.jsx` into Photoshop’s `Presets/Scripts` folder (on macOS, typically `/Applications/Adobe Photoshop 20xx/Presets/Scripts/`), then restart Photoshop. The menu label is the filename.
+
+While iterating, keep using **Browse…** on the file in `~/github/ixamal/utils/photoshop/`; edits on disk are picked up on each run.
